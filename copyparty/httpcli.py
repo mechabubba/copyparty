@@ -6325,14 +6325,23 @@ class HttpCli(object):
         fn = quotep(fns[0]) if len(fns) == 1 else ""
 
         # NOTE: several clients (frontend, party-up) expect url at response[15:]
-        surl = "created share: %s://%s%s%s%s/%s" % (
-            "https" if self.is_https else "http",
-            self.host,
-            self.args.SR,
-            self.args.shr,
-            skey,
-            fn,
-        )
+        if self.args.shr_dm:
+            surl = "created share: %s%s%s%s/%s" % (
+                self.args.shr_dm,
+                self.args.SR,
+                self.args.shr,
+                skey,
+                fn
+            )
+        else:
+            surl = "created share: %s://%s%s%s%s/%s" % (
+                "https" if self.is_https else "http",
+                self.host,
+                self.args.SR,
+                self.args.shr,
+                skey,
+                fn,
+            )
         self.loud_reply(surl, status=201)
         return True
 
